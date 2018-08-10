@@ -1,1 +1,0 @@
-[Lagoon Documentation](https://lagoon.readthedocs.io/)
