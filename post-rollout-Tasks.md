@@ -4,7 +4,7 @@
     - run:
         name: IF no Drupal installed drush si with no email sending
         command: |
-            if [[ $(drush core-status bootstrap --pipe) == "" ]]; then
+            if ! drush status --fields=bootstrap | grep -q "Successful"; then
                 #### whatever you like
             fi
         service: cli
