@@ -2,9 +2,9 @@
 
 ```
     - run:
-        name: IF no Drupal installed drush si with no email sending
+        name: IF no Drupal installed
         command: |
-            if ! drush status --fields=bootstrap | grep -q "Successful"; then
+            if tables=$(drush sqlq 'show tables;') && [ -z "$tables" ]; then
                 #### whatever you like
             fi
         service: cli
