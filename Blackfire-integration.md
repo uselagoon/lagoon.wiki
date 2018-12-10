@@ -18,6 +18,8 @@ Once the probe is install you'll also need to add the blackfire service to your 
 ```
   blackfire:
     image: blackfire/blackfire
+    labels:
+      lagoon.type: none
     environment:
         # Exposes the host BLACKFIRE_SERVER_ID and TOKEN environment variables.
         - BLACKFIRE_SERVER_ID
