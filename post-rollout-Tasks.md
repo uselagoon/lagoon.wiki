@@ -33,7 +33,7 @@
         service: cli
 ```
 
-### Drush9: Sync Database & Files from master environment
+### Drupal & Drush 9: Sync Database & Files from master environment
 ```
     - run:
         name: Sync DB and Files from master if we are not on master
@@ -41,7 +41,7 @@
           if [[ "$LAGOON_GIT_BRANCH" != "master" ]]; then
             # Only if we don't have a database yet
             if tables=$(drush sqlq 'show tables;') && [ -z "$tables" ]; then
-                drush sql-sync @self @lagoon.master
+                drush sql-sync @lagoon.master @self 
                 drush rsync @lagoon.master:%files @self:%files -- --omit-dir-times --no-perms --no-group --no-owner --chmod=ugo=rwX
             fi
           fi
