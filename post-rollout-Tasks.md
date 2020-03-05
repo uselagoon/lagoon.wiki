@@ -4,7 +4,7 @@
     - run:
         name: IF no Drupal installed
         command: |
-            if tables=$(drush sqlq 'show tables;') && [ -z "$tables" ]; then
+            if tables=$(drush sqlq "show tables like 'node';") && [ -z "$tables" ]; then
                 #### whatever you like
             fi
         service: cli
