@@ -24,7 +24,7 @@ stages:
           displayName: 'Download lagoon-cli'
         - script: ./lagoon login -i $(lagoonSshKey.secureFilePath)
           displayName: 'Log into Lagoon'
-        - script: ./lagoon deploy branch -e $(Build.SourceBranchName) -p sge-portal-backend -b $(Build.SourceBranchName) --force
+        - script: ./lagoon deploy branch -e $(Build.SourceBranchName) -p my-awesome-project -b $(Build.SourceBranchName) --force
           displayName: 'Trigger deployment using lagoon-cli'
 ```
 This will trigger a new deployment whenever changes are made on the `develop` or `staging` branch. Adjust these values accordingly so they fit your deployment strategy and configuration.
