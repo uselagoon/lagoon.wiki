@@ -18,6 +18,6 @@ Optionally configure the webhooks (so you can ping Slack for instance when a cac
 Both URL based and tag based invalidation can be done with Drupal 8/9. Cache tags should be used where possible.
 
 ### Optimal Cache Header Setup
-Install the drupal module https://www.drupal.org/project/http_cache_control
+Install the Drupal module https://www.drupal.org/project/http_cache_control
 
 Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
