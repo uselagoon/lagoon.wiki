@@ -23,7 +23,7 @@ Install the Drupal module https://www.drupal.org/project/http_cache_control
 Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
 
 
-### Reverse Proxy and Real Frontend IPs
+### Reverse Proxy and real client IPs
 
 #### Drupal 7
 ```
