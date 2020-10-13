@@ -21,3 +21,17 @@ Both URL based and tag based invalidation can be done with Drupal 8/9. Cache tag
 Install the Drupal module https://www.drupal.org/project/http_cache_control
 
 Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
+
+
+### Reverse Proxy and Real Frontend IPs
+
+#### Drupal 7
+```
+$conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
+```
+
+#### Drupal 8
+```
+ $settings['reverse_proxy'] = TRUE;
+ $settings['reverse_proxy_header'] = 'TRUE_CLIENT_IP';
+```
