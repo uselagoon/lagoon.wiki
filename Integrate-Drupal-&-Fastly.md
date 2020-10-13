@@ -35,3 +35,5 @@ $conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
  $settings['reverse_proxy'] = TRUE;
  $settings['reverse_proxy_header'] = 'TRUE_CLIENT_IP';
 ```
+
+In case you wouldn't see the TRUE_CLIENT_IP in the headers ask your lagoon administrator to enable the header for you.
