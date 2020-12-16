@@ -22,6 +22,19 @@ Install the Drupal module https://www.drupal.org/project/http_cache_control
 
 Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
 
+Following Settings should be set in the http_cache_control page:
+
+* Shared cache maximum age : 1 month
+* Browser cache maximum age : 10 minutes
+* 404 cache maximum age: 15 minutes
+* 302 cache maximum age: 1 hour
+* 301cache maximum age: 1 hour
+* 5xx cache maximum age: no cache
+
+On the fastly settings set the `Stale Content Options` to
+
+* Stale while revailidate : 3600
+* Stale if error: 3600
 
 ### Reverse Proxy and real client IPs
 
