@@ -1,5 +1,5 @@
 To enable Blackfire support you first need to install the blackfire probe in the `php` image.
-Add blackfire environment variables, easiest if you add them to the already existing `x-environment` key like this:
+Add blackfire environment variables, easiest if you add them to the already existing `x-environment` key in `docker-compose.yml` like this:
 
 ```
 x-environment:
