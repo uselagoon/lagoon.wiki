@@ -1,5 +1,7 @@
 ### THIS IS EXPERIMENTAL - Use following snippet at caution
 
+Add this to the cli and php dockerfiles
+
 ```
 # Install wkhtmltopdf v3.7-0.12.5 dependencies - https://github.com/Surnet/docker-wkhtmltopdf/blob/master/archive/alpine-wkhtmltopdf/Dockerfile_3.7-0.12.5-full-font
 RUN apk add --no-cache \
