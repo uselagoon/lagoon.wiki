@@ -1,6 +1,8 @@
 ### THIS IS EXPERIMENTAL - Use following snippet at caution
 
-Add this to the cli and php dockerfiles
+Add this to the cli and php dockerfiles (works for alpine 3.7)
+
+If you have other alpine versions see https://github.com/Surnet/docker-wkhtmltopdf/tree/master/archive/alpine-wkhtmltopdf
 
 ```
 # Install wkhtmltopdf v3.7-0.12.5 dependencies - https://github.com/Surnet/docker-wkhtmltopdf/blob/master/archive/alpine-wkhtmltopdf/Dockerfile_3.7-0.12.5-full-font
