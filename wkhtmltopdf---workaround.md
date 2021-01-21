@@ -34,3 +34,24 @@ RUN apk add --no-cache \
 COPY --from=surnet/alpine-wkhtmltopdf:3.7-0.12.5-full-font /bin/wkhtmltopdf /bin/wkhtmltopdf
 
 ```
+
+Alternative Version
+
+```ARG CLI_IMAGE
+FROM ${CLI_IMAGE} as cli
+
+FROM amazeeio/php:7.4-fpm
+
+RUN apk add --update --no-cache \
+    libgcc libstdc++ libx11 glib libxrender libxext libintl \
+    ttf-dejavu ttf-droid ttf-freefont ttf-liberation ttf-ubuntu-font-family
+
+# On alpine static compiled patched qt headless wkhtmltopdf (46.8 MB).
+# Compilation took place in Travis CI with auto push to Docker Hub see
+# BUILD_LOG env. Checksum is printed in line 13685.
+COPY --from=madnight/alpine-wkhtmltopdf-builder:0.12.5-alpine3.10-606718795 \
+    /bin/wkhtmltopdf /bin/wkhtmltopdf
+
+COPY bin /app/bin
+
+COPY --from=cli /app /app```
