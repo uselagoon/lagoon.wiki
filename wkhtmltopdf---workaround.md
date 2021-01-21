@@ -38,8 +38,6 @@ COPY --from=surnet/alpine-wkhtmltopdf:3.7-0.12.5-full-font /bin/wkhtmltopdf /bin
 Alternative Version
 
 ```ARG CLI_IMAGE
-FROM ${CLI_IMAGE} as cli
-
 FROM amazeeio/php:7.4-fpm
 
 RUN apk add --update --no-cache \
@@ -52,6 +50,4 @@ RUN apk add --update --no-cache \
 COPY --from=madnight/alpine-wkhtmltopdf-builder:0.12.5-alpine3.10-606718795 \
     /bin/wkhtmltopdf /bin/wkhtmltopdf
 
-COPY bin /app/bin
-
-COPY --from=cli /app /app```
+```
