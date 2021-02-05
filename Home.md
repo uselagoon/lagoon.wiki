@@ -1,5 +1,4 @@
-Welcome to the Lagoon Wiki!
+Lagoon documentation can be found here: 
+https://docs.lagoon.sh/lagoon/
 
-If you are searching for the Lagoon Documentation, find it here: [https://lagoon.readthedocs.io/](https://lagoon.readthedocs.io/)
-
-This Wiki is to share best practices around Lagoon. Got a cool post-rollout tasks or a super duper regex for nginx redirects? Please post them here. And don't worry if you think it's not good enough, this space is for everybody to share their knowledge.
+If you have any tips or tricks to share, or questions, [please use our GitHub Discussions](https://github.com/amazeeio/lagoon/discussions), or [file an issue](https://github.com/amazeeio/lagoon/issues). 
