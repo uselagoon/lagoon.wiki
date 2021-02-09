@@ -79,18 +79,46 @@ By having both, you guarantee that purges happen as soon as possible.
 
 ## Optimal Cache Header Setup
 
-Install the 2.x version of [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module 
+Drupal out of the box, does not have the power to set different cache lifetimes in the browser vs in Fastly. If you install the `2.x` version of the [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module, this will give you a lot more flexibility.
 
-Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
-
-Following Settings should be set in the http_cache_control page:
+For most sites having:
 
 * Shared cache maximum age : 1 month
 * Browser cache maximum age : 10 minutes
 * 404 cache maximum age: 15 minutes
 * 302 cache maximum age: 1 hour
-* 301cache maximum age: 1 hour
+* 301 cache maximum age: 1 hour
 * 5xx cache maximum age: no cache
+
+## Testing caching headers using cURL
+
+Use this function (works in Linux and Mac OSX)
+
+```bash
+function curlf() { curl -sLIXGET -H 'Fastly-Debug:1' "$@" | grep -iE 'X-Cache|Cache-Control|Set-Cookie|X-Varnish|X-Hits|Vary|Fastly-Debug|X-Served|surrogate-control' }
+```
+
+```bash
+$ curlf https://www.tierwelt.ch/
+cache-control: max-age=601, public, s-maxage=2764800
+surrogate-control: max-age=2764800, public, stale-while-revalidate=3600, stale-if-error=3600
+fastly-debug-path: (D cache-wlg10427-WLG 1612906144) (F cache-wlg10426-WLG 1612906141) (D cache-fra19179-FRA 1612906141) (F cache-fra19122-FRA 1612906141)
+fastly-debug-ttl: (H cache-wlg10427-WLG - - 3) (M cache-fra19179-FRA - - 0)
+fastly-debug-digest: 1118d9fefc8a514ca49d49cb6ece04649e1acf1663398212650bb462ba84c381
+x-served-by: cache-fra19179-FRA, cache-wlg10427-WLG
+x-cache: MISS, HIT
+x-cache-hits: 0, 1
+vary: Cookie, Accept-Encoding
+```
+
+From the above headers we can see that:
+
+* The HTML page is cacheable
+* Browsers will cache the page for 601 seconds
+* Fastly will cache the page for 32 days (`2764800` seconds)
+* Tiered caching is in effect (edge PoP in Wellington, and shield PoP in France)
+* The HTML page was a cache hit at the edge PoP
+
 
 ## True client IPs
 
