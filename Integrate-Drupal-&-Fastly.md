@@ -1,24 +1,81 @@
-## Drupal 7
-Download and install https://www.drupal.org/project/fastly
+## Prerequisites
 
-Configure the Fastly service ID and API token.
+* A Drupal 7, 8 or 9 site
+* A Fastly service ID
+* A Fastly API token with the permission to purge
 
-Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent)
+## Drupal 7 with URL based purging
 
-Only URL based purging can be done in Drupal 7 (simple purging).
+1. Download and install the [Fastly Drupal module](https://www.drupal.org/project/fastly).
+2. Configure the Fastly service ID and API token.
+3. Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent)
+4. Only URL based purging can be done in Drupal 7 (simple purging).
+5. Alter Drupal's client IP in `settings.php`:
 
-## Drupal 8/9
-Use Composer, at the moment you want to download the latest stable (>= 3.10) version
+```php
+$conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
+```
 
-`composer require drupal/fastly`
-Configure the Fastly service ID and API token.
+## Drupal 8 or 9 with cache tag purging
 
-Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent)
+Use Composer to get the latest version of the module
 
-Both URL based and tag based invalidation can be done with Drupal 8/9. Cache tags should be used where possible.
+```bash
+composer require drupal/fastly
+```
+
+You will need to enable the following modules
+
+* `fastlypurger`
+* `fastly`
+* `purge`
+* `purge_ui`
+* `purge_processor_lateruntime`
+* `purge_processor_cron`
+* `purge_queuer_coretags`
+
+Optional, but recommended
+
+* `purge_drush` (useful for purge via drush)
+
+### Configure the Fastly module
+
+Configure the Fastly service ID and API token, you can use runtime environment variables, or you can edit the settings form found at `/admin/config/services/fastly`:
+
+* `FASTLY_API_TOKEN`
+* `FASTLY_API_SERVICE`
+
+A `site ID` is required, the module will generate one for you when you first install it. The idea behind the site ID, is that it is a unique string, which is appended as a cache tag on all requests, and thus you are able to purge a single site from Fastly, even though multiple sites may flow through the same service in Fastly. 
+
+Configure purging like so
+
+<img src="https://i.ibb.co/4gwwdLv/fastly-purge.png" alt="Fastly admin UI for purging">
+
+A 4 character cache tag is plenty for most sites, a 5 character cache tag is likely better for sites with millions of entities (to reduce cache tag collisions).
+
+Soft purging should be used, this means the item in Fastly is marked as stale, rather than being purged so that it can be used in the event the origin is down (with the feature 'serve while stale').
+
+<img src="https://i.ibb.co/MS4sh8b/fastly-stale.png" alt="Fastly admin UI for stale">
+
+Set the Stale Content Options to what makes sense for your site. Minimum 1 hour (`3600`), maximum 1 week `604800`). Generally something like the image above works OK.
+
+<img src="https://i.ibb.co/x1zsZHp/purge-webhook.png" alt="Fastly admin UI for webhooks">
+
+Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent).
+
+
+### Configure the Purge module
+
+Visit the purge page `/admin/config/development/performance/purge`
+
+Set it up, to look something like this
+
+<img src="https://i.ibb.co/FY0LscC/fastly.png" alt="Fastly Admin UI configuration">
+
 
 ### Optimal Cache Header Setup
-Install the Drupal module https://www.drupal.org/project/http_cache_control
+
+Install the 2.x version of [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module 
 
 Tune Cache Headers to `cache-control: max-age=600, public, s-maxage=2764800`
 
@@ -31,22 +88,11 @@ Following Settings should be set in the http_cache_control page:
 * 301cache maximum age: 1 hour
 * 5xx cache maximum age: no cache
 
-On the fastly settings set the `Stale Content Options` to
+### True client IPs
 
-* Stale while revailidate : 3600
-* Stale if error: 3600
+We configure Fastly to send the actual client IP back on the HTTP header `True-Client-IP`, you can make Drupal respect this header with the following changes in `settings.php`:
 
-### Reverse Proxy and real client IPs
-
-#### Drupal 7
+```php
+$settings['reverse_proxy'] = TRUE;
+$settings['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
 ```
-$conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
-```
-
-#### Drupal 8
-```
- $settings['reverse_proxy'] = TRUE;
- $settings['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
-```
-
-In case you wouldn't see the TRUE_CLIENT_IP in the headers ask your lagoon administrator to enable the header for you.
