@@ -38,9 +38,9 @@ Configure purging like so
 
 <img src="https://i.ibb.co/4gwwdLv/fastly-purge.png" alt="Fastly admin UI for purging">
 
-A 4 character cache tag is plenty for most sites, a 5 character cache tag is likely better for sites with millions of entities (to reduce cache tag collisions).
+A `4` character cache tag is plenty for most sites, a `5` character cache tag is likely better for sites with _millions_ of entities (to reduce cache tag collisions).
 
-Soft purging should be used, this means the item in Fastly is marked as stale, rather than being purged so that it can be used in the event the origin is down (with the feature 'serve while stale').
+**Soft purging** should be used, this means the item in Fastly is marked as stale, rather than being purged so that it can be used in the event the origin is down (with the feature 'serve while stale').
 
 <img src="https://i.ibb.co/MS4sh8b/fastly-stale.png" alt="Fastly admin UI for stale">
 
@@ -79,7 +79,7 @@ By having both, you guarantee that purges happen as soon as possible.
 
 ## Optimal Cache Header Setup
 
-Drupal out of the box, does not have the power to set different cache lifetimes in the browser vs in Fastly. If you install the `2.x` version of the [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module, this will give you a lot more flexibility.
+Drupal out of the box, does not have the power to set different cache lifetimes in the browser vs in Fastly. So if you do set long cache lifetimes in Drupal, often end users will not see them if their browser has cached the page. If you install the `2.x` version of the [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module, this will give you a lot more flexibility on what caches and for how long.
 
 For most sites having:
 
