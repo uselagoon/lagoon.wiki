@@ -22,10 +22,8 @@ You will need to enable the following modules
 * `purge_processor_lateruntime`
 * `purge_processor_cron`
 * `purge_queuer_coretags`
+* `purge_drush` (useful for purge via drush, here is a [list of commands](https://git.drupalcode.org/project/purge/-/blob/8.x-3.x/README.md#drush-commands))
 
-Optional, but recommended
-
-* `purge_drush` (useful for purge via drush)
 
 ## Configure the Fastly module
 
@@ -61,6 +59,23 @@ Set it up, to look something like this
 
 <img src="https://i.ibb.co/FY0LscC/fastly.png" alt="Fastly Admin UI configuration">
 
+What this means is that we will be using Drupal's built in core tag queuer (add tags to the queue), the queue will be stored in the database (default), and the queue will be processed by 
+
+* Cron processor
+* Late runtime processor
+
+In order for the cron processor to run, you need to ensure that cron is running on your site. Ideally every minute. You can manually run it in your `cli` pod, to ensure that `purge_processor_cron_cron()` is being executed without errors.
+
+```
+[drupal8]production@cli-drupal:/app$ drush cron -v
+ ...
+ [notice] Starting execution of purge_processor_cron_cron(), execution of node_cron() took 21.16ms.
+```
+
+The `Late runtime processor` will run in `hook_exit()` for every page load, this can be useful to process the purges nearly as quickly as they come into the queue.
+
+By having both, you guarantee that purges happen as soon as possible.
+
 
 ## Optimal Cache Header Setup
 
@@ -86,6 +101,14 @@ $settings['reverse_proxy'] = TRUE;
 $settings['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
 ```
 
+## Drush integration
+
+```
+ fastly:                                                                                                                             
+   fastly:purge:all (fpall)                                                    Purge whole service.                                  
+   fastly:purge:key (fpkey)                                                    Purge cache by key.                                   
+   fastly:purge:url (fpurl)                                                    Purge cache by Url.     
+```
 
 # Drupal 7 with URL based purging
 
