@@ -15,10 +15,10 @@ composer require drupal/fastly
 
 You will need to enable the following modules
 
-* `fastlypurger`
 * `fastly`
+* `fastlypurger`
 * `purge`
-* `purge_ui`
+* `purge_ui` (technically optional, but this is really handy to have enabled on production)
 * `purge_processor_lateruntime`
 * `purge_processor_cron`
 * `purge_queuer_coretags`
