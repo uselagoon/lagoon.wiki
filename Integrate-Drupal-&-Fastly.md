@@ -1,22 +1,11 @@
-## Prerequisites
+# Prerequisites
 
-* A Drupal 7, 8 or 9 site
+* A Drupal `7`, `8` or `9` site
 * A Fastly service ID
 * A Fastly API token with the permission to purge
 
-## Drupal 7 with URL based purging
 
-1. Download and install the [Fastly Drupal module](https://www.drupal.org/project/fastly).
-2. Configure the Fastly service ID and API token.
-3. Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent)
-4. Only URL based purging can be done in Drupal 7 (simple purging).
-5. Alter Drupal's client IP in `settings.php`:
-
-```php
-$conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
-```
-
-## Drupal 8 or 9 with cache tag purging
+# Drupal 8 or 9 with cache tag purging
 
 Use Composer to get the latest version of the module
 
@@ -38,7 +27,7 @@ Optional, but recommended
 
 * `purge_drush` (useful for purge via drush)
 
-### Configure the Fastly module
+## Configure the Fastly module
 
 Configure the Fastly service ID and API token, you can use runtime environment variables, or you can edit the settings form found at `/admin/config/services/fastly`:
 
@@ -64,7 +53,7 @@ Set the Stale Content Options to what makes sense for your site. Minimum 1 hour 
 Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent).
 
 
-### Configure the Purge module
+## Configure the Purge module
 
 Visit the purge page `/admin/config/development/performance/purge`
 
@@ -73,7 +62,7 @@ Set it up, to look something like this
 <img src="https://i.ibb.co/FY0LscC/fastly.png" alt="Fastly Admin UI configuration">
 
 
-### Optimal Cache Header Setup
+## Optimal Cache Header Setup
 
 Install the 2.x version of [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module 
 
@@ -88,11 +77,24 @@ Following Settings should be set in the http_cache_control page:
 * 301cache maximum age: 1 hour
 * 5xx cache maximum age: no cache
 
-### True client IPs
+## True client IPs
 
 We configure Fastly to send the actual client IP back on the HTTP header `True-Client-IP`, you can make Drupal respect this header with the following changes in `settings.php`:
 
 ```php
 $settings['reverse_proxy'] = TRUE;
 $settings['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
+```
+
+
+# Drupal 7 with URL based purging
+
+1. Download and install the [Fastly Drupal module](https://www.drupal.org/project/fastly).
+2. Configure the Fastly service ID and API token.
+3. Optionally configure the webhooks (so you can ping Slack for instance when a cache purge is sent)
+4. Only URL based purging can be done in Drupal 7 (simple purging).
+5. Alter Drupal's client IP in `settings.php`:
+
+```php
+$conf['reverse_proxy_header'] = 'HTTP_TRUE_CLIENT_IP';
 ```
