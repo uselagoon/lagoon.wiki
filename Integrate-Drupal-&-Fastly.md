@@ -10,13 +10,14 @@
 Use Composer to get the latest version of the module
 
 ```bash
-composer require drupal/fastly
+composer require drupal/fastly drupal/http_cache_control
 ```
 
 You will need to enable the following modules
 
 * `fastly`
 * `fastlypurger`
+* `http_cache_control` (2.x)
 * `purge`
 * `purge_ui` (technically optional, but this is really handy to have enabled on production)
 * `purge_processor_lateruntime`
@@ -81,7 +82,7 @@ By having both, you guarantee that purges happen as soon as possible.
 
 Drupal out of the box, does not have the power to set different cache lifetimes in the browser vs in Fastly. So if you do set long cache lifetimes in Drupal, often end users will not see them if their browser has cached the page. If you install the `2.x` version of the [HTTP Cache Control](https://www.drupal.org/project/http_cache_control) module, this will give you a lot more flexibility on what caches and for how long.
 
-For most sites having:
+For most sites, a sensible default could be
 
 * Shared cache maximum age : 1 month
 * Browser cache maximum age : 10 minutes
@@ -90,7 +91,9 @@ For most sites having:
 * 301 cache maximum age: 1 hour
 * 5xx cache maximum age: no cache
 
-## Testing caching headers using cURL
+N.B. this relies on your site having accurate cache tags represented for all the content that exists on the page.
+
+## Viewing caching headers using cURL
 
 Use this function (works in Linux and Mac OSX)
 
@@ -118,6 +121,32 @@ From the above headers we can see that:
 * Fastly will cache the page for 32 days (`2764800` seconds)
 * Tiered caching is in effect (edge PoP in Wellington, and shield PoP in France)
 * The HTML page was a cache hit at the edge PoP
+
+
+## Sending manual purge requests to Fastly
+
+If you ever want to remove a specific page from cache manually, there are ways to do this.
+
+For a single page, you do not need any authentication:
+
+```bash
+curl -Ssi -XPURGE -H 'Fastly-Soft-Purge:1' https://www.example.com/subpage
+```
+
+For cache tags, you need to supply your API token for authentication:
+
+```
+curl -XPOST -H "Fastly-Key:<Fastly API Key>" https://api.fastly.com/service/<serviceID>/purge/<surrogatekey>
+```
+
+You can always find what your site ID cache tag is by using PHP
+
+```php
+php > var_dump(substr(base64_encode(md5('bananasite', true)), 0, 4));
+string(4) "DTRk"
+```
+
+So you can purge your entire site from Fastly fairly easily.
 
 
 ## True client IPs
